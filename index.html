@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Montokbgtt - Digital Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* RESET & BASE MOBILE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        html {
+            font-size: 14px;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #0a0a0f;
+            color: #ffffff;
+            line-height: 1.5;
+            overflow-x: hidden;
+            min-height: 100vh;
+            padding-bottom: 70px; /* Untuk mobile navigation */
+        }
+        
+        /* CONTAINER MOBILE */
+        .container {
+            width: 100%;
+            padding: 0 16px;
+            max-width: 100%;
+        }
+        
+        /* MOBILE NAVIGATION - STICKY BOTTOM */
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(20, 21, 28, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid #2a2b38;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            display: none; /* Akan ditampilkan di mobile */
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #8a8d9b;
+            padding: 8px 12px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            min-width: 60px;
+        }
+        
+        .nav-item.active {
+            color: #57F287;
+            background: rgba(87, 242, 135, 0.1);
+        }
+        
+        .nav-icon {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+        
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        
+        /* HEADER MOBILE */
+        .mobile-header {
+            position: sticky;
+            top: 0;
+            background: rgba(20, 21, 28, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #2a2b38;
+            padding: 12px 16px;
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo span {
+            color: #57F287;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #5865F2, #57F287);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .discord-btn-mobile {
+            background: #5865F2;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        
+        /* HERO MOBILE */
+        .hero-mobile {
+            padding: 40px 16px 30px;
+            text-align: center;
+            background: linear-gradient(180deg, #14151c 0%, #0a0a0f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-mobile::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at top center, rgba(92, 101, 242, 0.1) 0%, transparent 70%);
+        }
+        
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(90deg, #fff, #57F287);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1rem;
+            color: #8a8d9b;
+            margin-bottom: 30px;
+            max-width: 320px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-buttons-mobile {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+        
+        .btn-primary-mobile {
+            background: #5865F2;
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            text-align: center;
+            transition: transform 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary-mobile:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-secondary-mobile {
+            background: transparent;
+            color: white;
+            border: 2px solid #2a2b38;
+            padding: 16px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-secondary-mobile:active {
+            background: rgba(87, 242, 135, 0.05);
+        }
+        
+        /* MEMBERSHIP MOBILE */
+        .membership-mobile {
+            background: #1a1b26;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 16px;
+            border: 1px solid #2a2b38;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .membership-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .membership-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff0080, #ff8c00);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+        }
+        
+        .membership-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #57F287;
+            flex: 1;
+        }
+        
+        .badge-mobile {
+            background: linear-gradient(135deg, #ff0080, #ff8c00);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+        
+        .stats-grid-mobile {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card-mobile {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 15px 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-value-mobile {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #57F287;
+            margin-bottom: 4px;
+        }
+        
+        .stat-label-mobile {
+            font-size: 0.75rem;
+            color: #8a8d9b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .progress-container-mobile {
+            margin: 25px 0;
+        }
+        
+        .progress-bar-mobile {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .progress-fill-mobile {
+            height: 100%;
+            background: linear-gradient(90deg, #57F287, #00ff88);
+            border-radius: 6px;
+            width: 75%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill-mobile::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shine 2s infinite;
+        }
+        
+        .progress-labels-mobile {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #8a8d9b;
+        }
+        
+        .features-list-mobile {
+            margin: 20px 0;
+        }
+        
+        .feature-item-mobile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .feature-item-mobile:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-icon-mobile {
+            color: #57F287;
+            font-size: 1rem;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .feature-text-mobile {
+            font-size: 0.95rem;
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-join-vip-mobile {
+            width: 100%;
+            background: linear-gradient(135deg, #9147ff, #5865F2);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.2s ease;
+        }
+        
+        .btn-join-vip-mobile:active {
+            transform: scale(0.98);
+        }
+        
+        /* TOOLS CAROUSEL MOBILE */
+        .tools-section-mobile {
+            padding: 30px 0;
+        }
+        
+        .section-title-mobile {
+            font-size: 1.6rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+            padding: 0 16px;
+        }
+        
+        .tools-carousel {
+            position: relative;
+            overflow: hidden;
+            margin: 0 16px;
+            border-radius: 20px;
+        }
+        
+        .carousel-track-mobile {
+            display: flex;
+            transition: transform 0.3s ease;
+        }
+        
+        .carousel-slide-mobile {
+            min-width: 100%;
+            padding: 20px;
+            background: #1a1b26;
+            border-radius: 20px;
+            border: 1px solid #2a2b38;
+        }
+        
+        .tool-card-mobile {
+            text-align: center;
+        }
+        
+        .tool-icon-mobile {
+            width: 60px;
+            height: 60px;
+            background: rgba(87, 242, 135, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: #57F287;
+        }
+        
+        .tool-title-mobile {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .tool-desc-mobile {
+            font-size: 0.95rem;
+            color: #8a8d9b;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        
+        .tool-tag-mobile {
+            background: #5865F2;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .carousel-dots-mobile {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        
+        .carousel-dot-mobile {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2a2b38;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-dot-mobile.active {
+            background: #57F287;
+            transform: scale(1.2);
+        }
+        
+        /* WHY CHOOSE MOBILE */
+        .features-section-mobile {
+            padding: 30px 16px;
+            background: #14151c;
+        }
+        
+        .features-grid-mobile {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        
+        .feature-card-mobile {
+            background: #1a1b26;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #2a2b38;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card-mobile:active {
+            transform: translateY(-4px);
+        }
+        
+        .feature-card-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(87, 242, 135, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            color: #57F287;
+        }
+        
+        .feature-card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .feature-card-desc {
+            font-size: 0.9rem;
+            color: #8a8d9b;
+            line-height: 1.4;
+        }
+        
+        /* TOOLS DETAIL MOBILE */
+        .tools-detail-mobile {
+            padding: 30px 16px;
+        }
+        
+        .tool-detail-card {
+            background: #1a1b26;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #2a2b38;
+        }
+        
+        .tool-header-mobile {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .tool-name-mobile {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .tool-content-mobile {
+            margin-bottom: 20px;
+        }
+        
+        .tool-description-mobile {
+            background: rgba(0, 0, 0, 0.3);
+            color: #8a8d9b;
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid #5865F2;
+            font-style: italic;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        
+        .tool-action-mobile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #5865F2;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .tool-action-mobile i {
+            transition: transform 0.3s ease;
+        }
+        
+        .tool-action-mobile:active i {
+            transform: translateX(5px);
+        }
+        
+        /* FAQ MOBILE */
+        .faq-section-mobile {
+            padding: 30px 16px;
+            background: #14151c;
+        }
+        
+        .faq-container-mobile {
+            max-width: 100%;
+        }
+        
+        .faq-item-mobile {
+            background: #1a1b26;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            border: 1px solid #2a2b38;
+        }
+        
+        .faq-question-mobile {
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            color: white;
+        }
+        
+        .faq-answer-mobile {
+            padding: 0 18px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #8a8d9b;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        
+        .faq-answer-mobile.open {
+            padding: 0 18px 18px;
+            max-height: 300px;
+        }
+        
+        /* COMMUNITY CTA MOBILE */
+        .community-cta-mobile {
+            background: linear-gradient(135deg, #5865F2, #9147ff);
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin: 30px 16px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .community-cta-mobile::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.5s ease;
+        }
+        
+        .community-cta-mobile:active::before {
+            transform: scale(1);
+        }
+        
+        .community-title-mobile {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .community-desc-mobile {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        
+        /* FOOTER MOBILE */
+        .footer-mobile {
+            background: #14151c;
+            padding: 30px 16px;
+            border-top: 1px solid #2a2b38;
+        }
+        
+        .footer-links-mobile {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column-mobile h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .footer-links-list {
+            list-style: none;
+        }
+        
+        .footer-links-list li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links-list a {
+            color: #8a8d9b;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            display: inline-block;
+            padding: 4px 0;
+        }
+        
+        .footer-links-list a:active {
+            color: #57F287;
+        }
+        
+        .social-icons-mobile {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .social-icon-mobile {
+            width: 44px;
+            height: 44px;
+            background: #1a1b26;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .social-icon-mobile:active {
+            transform: scale(0.9);
+            background: #5865F2;
+        }
+        
+        .copyright-mobile {
+            text-align: center;
+            color: #8a8d9b;
+            font-size: 0.8rem;
+            padding-top: 20px;
+            border-top: 1px solid #2a2b38;
+        }
+        
+        .copyright-mobile a {
+            color: #57F287;
+            text-decoration: none;
+        }
+        
+        /* ANIMATIONS */
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        /* UTILITY CLASSES */
+        .hidden {
+            display: none !important;
+        }
+        
+        .divider {
+            height: 1px;
+            background: #2a2b38;
+            margin: 30px 16px;
+        }
+        
+        /* DARK/LIGHT MODE TOGGLE */
+        .theme-toggle-mobile {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: #5865F2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            border: none;
+            z-index: 998;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* NOTIFICATION MOBILE */
+        .notification-mobile {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, #5865F2, #9147ff);
+            color: white;
+            padding: 12px 16px;
+            text-align: center;
+            z-index: 1001;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification-mobile.show {
+            transform: translateY(0);
+        }
+        
+        /* SWIPE INDICATOR */
+        .swipe-indicator {
+            text-align: center;
+            color: #8a8d9b;
+            font-size: 0.8rem;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .swipe-dots {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .swipe-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #2a2b38;
+        }
+        
+        .swipe-dot.active {
+            background: #57F287;
+        }
+        
+        /* RESPONSIVE BREAKPOINTS */
+        @media (min-width: 768px) {
+            .mobile-nav,
+            .mobile-header {
+                display: none;
+            }
+            
+            body {
+                padding-bottom: 0;
+            }
+            
+            /* Tampilkan versi desktop untuk tablet ke atas */
+            .desktop-version {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .desktop-version {
+                display: none;
+            }
+            
+            .mobile-nav {
+                display: flex;
+            }
+        }
+        
+        /* TOUCH OPTIMIZATION */
+        @media (hover: none) and (pointer: coarse) {
+            .feature-card-mobile:active,
+            .btn-primary-mobile:active,
+            .btn-secondary-mobile:active,
+            .btn-join-vip-mobile:active,
+            .social-icon-mobile:active {
+                transform: scale(0.95);
+            }
+            
+            .faq-question-mobile {
+                padding: 20px 18px; /* Lebih besar untuk touch */
+            }
+            
+            .carousel-dot-mobile {
+                width: 10px;
+                height: 10px; /* Lebih besar untuk touch */
+            }
+        }
+        
+        /* IPHONE NOTCH SAFE AREA */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(16px, env(safe-area-inset-left));
+                padding-right: max(16px, env(safe-area-inset-right));
+                padding-bottom: max(70px, env(safe-area-inset-bottom));
+            }
+            
+            .mobile-nav {
+                padding-bottom: max(10px, env(safe-area-inset-bottom));
+            }
+            
+            .theme-toggle-mobile {
+                bottom: max(80px, calc(80px + env(safe-area-inset-bottom)));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NOTIFICATION -->
+    <div class="notification-mobile" id="notificationMobile">
+        🎉 Welcome to Montokbgtt! Join our Discord for exclusive tools.
+    </div>
+    
+    <!-- MOBILE HEADER -->
+    <header class="mobile-header">
+        <div class="logo">
+            <div class="logo-icon">M</div>
+            Montok<span>bgtt</span>
+        </div>
+        <a href="https://discord.gg/mvrUqRaA" target="_blank" class="discord-btn-mobile">
+            <i class="fab fa-discord"></i> Join
+        </a>
+    </header>
+    
+    <!-- HERO SECTION -->
+    <section class="hero-mobile">
+        <h1 class="hero-title fade-in">Digital Tools Platform</h1>
+        <p class="hero-subtitle fade-in">Unlock powerful tools for mobile & desktop. Join our community for exclusive features.</p>
+        
+        <div class="hero-buttons-mobile">
+            <a href="#tools" class="btn-primary-mobile">
+                <i class="fas fa-rocket"></i> Get Started
+            </a>
+            <a href="https://discord.gg/mvrUqRaA" target="_blank" class="btn-secondary-mobile">
+                <i class="fab fa-discord"></i> Join Discord
+            </a>
+        </div>
+    </section>
+    
+    <!-- MEMBERSHIP PROGRESS -->
+    <section class="membership-mobile fade-in">
+        <div class="membership-header">
+            <div class="membership-icon">
+                <i class="fas fa-crown"></i>
+            </div>
+            <div class="membership-title">VIP Membership</div>
+            <span class="badge-mobile">Limited</span>
+        </div>
+        
+        <div class="stats-grid-mobile">
+            <div class="stat-card-mobile">
+                <div class="stat-value-mobile" id="vipPercentMobile">75%</div>
+                <div class="stat-label-mobile">Slots Filled</div>
+            </div>
+            <div class="stat-card-mobile">
+                <div class="stat-value-mobile" id="activeMembersMobile">24</div>
+                <div class="stat-label-mobile">Active Members</div>
+            </div>
+            <div class="stat-card-mobile">
+                <div class="stat-value-mobile" id="slotsLeftMobile">8</div>
+                <div class="stat-label-mobile">Slots Left</div>
+            </div>
+        </div>
+        
+        <div class="progress-container-mobile">
+            <div class="progress-bar-mobile">
+                <div class="progress-fill-mobile" id="progressFillMobile"></div>
+            </div>
+            <div class="progress-labels-mobile">
+                <span>0</span>
+                <span>50</span>
+                <span>100</span>
+            </div>
+        </div>
+        
+        <div class="features-list-mobile">
+            <div class="feature-item-mobile">
+                <i class="fas fa-check feature-icon-mobile"></i>
+                <span class="feature-text-mobile">Priority Support 24/7</span>
+            </div>
+            <div class="feature-item-mobile">
+                <i class="fas fa-check feature-icon-mobile"></i>
+                <span class="feature-text-mobile">Early Access Tools</span>
+            </div>
+            <div class="feature-item-mobile">
+                <i class="fas fa-check feature-icon-mobile"></i>
+                <span class="feature-text-mobile">Private Channels</span>
+            </div>
+            <div class="feature-item-mobile">
+                <i class="fas fa-check feature-icon-mobile"></i>
+                <span class="feature-text-mobile">Custom Requests</span>
+            </div>
+        </div>
+        
+        <button class="btn-join-vip-mobile" id="joinVipMobile">
+            <i class="fab fa-discord"></i> Join VIP - Only <span id="slotsCountMobile">8</span> Left!
+        </button>
+    </section>
+    
+    <!-- TOOLS CAROUSEL -->
+    <section class="tools-section-mobile">
+        <h2 class="section-title-mobile fade-in">Featured Tools</h2>
+        
+        <div class="swipe-indicator">
+            <div class="swipe-dots">
+                <div class="swipe-dot active"></div>
+                <div class="swipe-dot"></div>
+                <div class="swipe-dot"></div>
+            </div>
+            <span>Swipe to explore</span>
+        </div>
+        
+        <div class="tools-carousel">
+            <div class="carousel-track-mobile" id="carouselTrackMobile">
+                <div class="carousel-slide-mobile">
+                    <div class="tool-card-mobile">
+                        <div class="tool-icon-mobile">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <h3 class="tool-title-mobile">Phishing Suite</h3>
+                        <p class="tool-desc-mobile">Complete set of professional phishing tools with advanced features</p>
+                        <span class="tool-tag-mobile">Most Popular</span>
+                    </div>
+                </div>
+                <div class="carousel-slide-mobile">
+                    <div class="tool-card-mobile">
+                        <div class="tool-icon-mobile">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="tool-title-mobile">Email Spam</h3>
+                        <p class="tool-desc-mobile">Powerful email automation with multiple sending options</p>
+                        <span class="tool-tag-mobile">New Release</span>
+                    </div>
+                </div>
+                <div class="carousel-slide-mobile">
+                    <div class="tool-card-mobile">
+                        <div class="tool-icon-mobile">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3 class="tool-title-mobile">Premium Support</h3>
+                        <p class="tool-desc-mobile">24/7 dedicated support and regular updates</p>
+                        <span class="tool-tag-mobile">Exclusive</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="carousel-dots-mobile" id="carouselDotsMobile"></div>
+    </section>
+    
+    <!-- WHY CHOOSE US -->
+    <section class="features-section-mobile">
+        <h2 class="section-title-mobile fade-in">Why Choose Montokbgtt</h2>
+        
+        <div class="features-grid-mobile">
+            <div class="feature-card-mobile fade-in">
+                <div class="feature-card-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="feature-card-title">Secure & Safe</h3>
+                <p class="feature-card-desc">Enterprise-grade security ensuring your data remains protected.</p>
+            </div>
+            
+            <div class="feature-card-mobile fade-in">
+                <div class="feature-card-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="feature-card-title">Easy to Use</h3>
+                <p class="feature-card-desc">Intuitive interface designed for users of all skill levels.</p>
+            </div>
+            
+            <div class="feature-card-mobile fade-in">
+                <div class="feature-card-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h3 class="feature-card-title">Regular Updates</h3>
+                <p class="feature-card-desc">Constant improvements and new features added regularly.</p>
+            </div>
+            
+            <div class="feature-card-mobile fade-in">
+                <div class="feature-card-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="feature-card-title">Active Community</h3>
+                <p class="feature-card-desc">Join thousands of users in our active Discord community.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- TOOLS DETAIL -->
+    <section class="tools-detail-mobile" id="tools">
+        <h2 class="section-title-mobile fade-in">Available Tools</h2>
+        
+        <div class="tool-detail-card fade-in">
+            <div class="tool-header-mobile">
+                <h3 class="tool-name-mobile">Phishing Client</h3>
+                <span class="badge-mobile">Popular</span>
+            </div>
+            <div class="tool-content-mobile">
+                <p class="tool-description-mobile">
+                    This suite provides various functions for digital projects and online activities. 
+                    Purchase via Discord for full access and details.
+                </p>
+            </div>
+            <a href="https://discord.gg/mvrUqRaA" target="_blank" class="tool-action-mobile">
+                <i class="fab fa-discord"></i> Learn More on Discord
+            </a>
+        </div>
+        
+        <div class="tool-detail-card fade-in">
+            <div class="tool-header-mobile">
+                <h3 class="tool-name-mobile">Spam Email</h3>
+                <span class="badge-mobile">New</span>
+            </div>
+            <div class="tool-content-mobile">
+                <p class="tool-description-mobile">
+                    Advanced email automation tool with multiple features. 
+                    Join Discord to see detailed features and purchase options.
+                </p>
+            </div>
+            <a href="https://discord.gg/mvrUqRaA" target="_blank" class="tool-action-mobile">
+                <i class="fab fa-discord"></i> Learn More on Discord
+            </a>
+        </div>
+    </section>
+    
+    <!-- FAQ SECTION -->
+    <section class="faq-section-mobile" id="faq">
+        <h2 class="section-title-mobile fade-in">FAQ</h2>
+        
+        <div class="faq-container-mobile">
+            <div class="faq-item-mobile fade-in">
+                <div class="faq-question-mobile">
+                    <span>How do I purchase tools?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer-mobile">
+                    All purchases are made through our Discord server. Join and contact admins for pricing.
+                </div>
+            </div>
+            
+            <div class="faq-item-mobile fade-in">
+                <div class="faq-question-mobile">
+                    <span>Is there customer support?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer-mobile">
+                    Yes! 24/7 support through Discord. Our team is always ready to help.
+                </div>
+            </div>
+            
+            <div class="faq-item-mobile fade-in">
+                <div class="faq-question-mobile">
+                    <span>Are the tools safe to use?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer-mobile">
+                    All tools are tested and secure. We prioritize user safety with regular updates.
+                </div>
+            </div>
+            
+            <div class="faq-item-mobile fade-in">
+                <div class="faq-question-mobile">
+                    <span>How do I join VIP?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer-mobile">
+                    VIP slots are limited. Click "Join VIP" button and follow Discord instructions.
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- COMMUNITY CTA -->
+    <section class="community-cta-mobile fade-in">
+        <h3 class="community-title-mobile">Join Our Community</h3>
+        <p class="community-desc-mobile">
+            Get access to exclusive tools, daily updates, and connect with admins on Discord.
+        </p>
+        <a href="https://discord.gg/mvrUqRaA" target="_blank" class="btn-primary-mobile">
+            <i class="fab fa-discord"></i> Join Discord Server
+        </a>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer class="footer-mobile">
+        <div class="footer-links-mobile">
+            <div class="footer-column-mobile">
+                <h3>Product</h3>
+                <ul class="footer-links-list">
+                    <li><a href="#tools">Tools</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column-mobile">
+                <h3>Community</h3>
+                <ul class="footer-links-list">
+                    <li><a href="https://discord.gg/mvrUqRaA" target="_blank">Discord</a></li>
+                    <li><a href="#">VIP</a></li>
+                    <li><a href="#">Guidelines</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="social-icons-mobile">
+            <a href="https://discord.gg/mvrUqRaA" target="_blank" class="social-icon-mobile">
+                <i class="fab fa-discord"></i>
+            </a>
+            <a href="#" class="social-icon-mobile">
+                <i class="fab fa-tiktok"></i>
+            </a>
+        </div>
+        
+        <div class="copyright-mobile">
+            <p>© 2023 Montokbgtt. Made by <a href="#">Montokbgtt Team</a></p>
+        </div>
+    </footer>
+    
+    <!-- MOBILE NAVIGATION -->
+    <nav class="mobile-nav">
+        <a href="#home" class="nav-item active">
+            <i class="fas fa-home nav-icon"></i>
+            <span class="nav-label">Home</span>
+        </a>
+        <a href="#tools" class="nav-item">
+            <i class="fas fa-tools nav-icon"></i>
+            <span class="nav-label">Tools</span>
+        </a>
+        <a href="#faq" class="nav-item">
+            <i class="fas fa-question-circle nav-icon"></i>
+            <span class="nav-label">FAQ</span>
+        </a>
+        <a href="https://discord.gg/mvrUqRaA" target="_blank" class="nav-item">
+            <i class="fab fa-discord nav-icon"></i>
+            <span class="nav-label">Discord</span>
+        </a>
+    </nav>
+    
+    <!-- THEME TOGGLE -->
+    <button class="theme-toggle-mobile" id="themeToggleMobile">
+        <i class="fas fa-moon"></i>
+    </button>
+    
+    <!-- DESKTOP VERSION (Hidden on mobile) -->
+    <div class="desktop-version">
+        <!-- Desktop version content here -->
+        <style>
+            .desktop-version {
+                display: none;
+            }
+        </style>
+    </div>
+
+    <script>
+        // ============ MOBILE INITIALIZATION ============
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-hide notification after 5 seconds
+            setTimeout(() => {
+                const notification = document.getElementById('notificationMobile');
+                if (notification) {
+                    notification.classList.add('show');
+                    setTimeout(() => {
+                        notification.classList.remove('show');
+                    }, 5000);
+                }
+            }, 1000);
+            
+            // Initialize animations for elements in view
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(element => {
+                if (element.getBoundingClientRect().top < window.innerHeight) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+            
+            // Scroll animations
+            window.addEventListener('scroll', () => {
+                fadeElements.forEach(element => {
+                    const rect = element.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 100) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+        });
+        
+        // ============ TOUCH-OPTIMIZED CAROUSEL ============
+        let carouselStartX = 0;
+        let carouselCurrentX = 0;
+        let currentSlideMobile = 0;
+        const totalSlidesMobile = 3;
+        const carouselTrack = document.getElementById('carouselTrackMobile');
+        const carouselDots = document.getElementById('carouselDotsMobile');
+        
+        // Create dots
+        for (let i = 0; i < totalSlidesMobile; i++) {
+            const dot = document.createElement('button');
+            dot.className = 'carousel-dot-mobile';
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlideMobile(i));
+            carouselDots.appendChild(dot);
+        }
+        
+        // Update carousel position
+        function updateCarouselMobile() {
+            carouselTrack.style.transform = `translateX(-${currentSlideMobile * 100}%)`;
+            
+            // Update dots
+            document.querySelectorAll('.carousel-dot-mobile').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlideMobile);
+            });
+            
+            // Update swipe indicator
+            document.querySelectorAll('.swipe-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlideMobile);
+            });
+        }
+        
+        function goToSlideMobile(index) {
+            currentSlideMobile = index;
+            updateCarouselMobile();
+        }
+        
+        function nextSlideMobile() {
+            currentSlideMobile = (currentSlideMobile + 1) % totalSlidesMobile;
+            updateCarouselMobile();
+        }
+        
+        function prevSlideMobile() {
+            currentSlideMobile = (currentSlideMobile - 1 + totalSlidesMobile) % totalSlidesMobile;
+            updateCarouselMobile();
+        }
+        
+        // Touch events for swipe
+        if (carouselTrack) {
+            carouselTrack.addEventListener('touchstart', (e) => {
+                carouselStartX = e.touches[0].clientX;
+                carouselCurrentX = carouselStartX;
+            });
+            
+            carouselTrack.addEventListener('touchmove', (e) => {
+                carouselCurrentX = e.touches[0].clientX;
+            });
+            
+            carouselTrack.addEventListener('touchend', () => {
+                const diff = carouselStartX - carouselCurrentX;
+                
+                if (Math.abs(diff) > 50) { // Minimum swipe distance
+                    if (diff > 0) {
+                        nextSlideMobile(); // Swipe left
+                    } else {
+                        prevSlideMobile(); // Swipe right
+                    }
+                }
+            });
+        }
+        
+        // Auto slide every 5 seconds
+        setInterval(nextSlideMobile, 5000);
+        
+        // ============ MEMBERSHIP PROGRESS MOBILE ============
+        function initializeMembershipMobile() {
+            const vipPercent = document.getElementById('vipPercentMobile');
+            const activeMembers = document.getElementById('activeMembersMobile');
+            const slotsLeft = document.getElementById('slotsLeftMobile');
+            const progressFill = document.getElementById('progressFillMobile');
+            const slotsCount = document.getElementById('slotsCountMobile');
+            const joinVipBtn = document.getElementById('joinVipMobile');
+            
+            let currentPercent = 75;
+            let currentMembers = 24;
+            let currentSlots = 8;
+            
+            function updateProgressMobile() {
+                if (currentSlots > 0 && Math.random() > 0.7) {
+                    currentSlots -= 1;
+                    currentMembers += 1;
+                    currentPercent = Math.round((currentMembers / 32) * 100);
+                    
+                    vipPercent.textContent = currentPercent + '%';
+                    activeMembers.textContent = currentMembers;
+                    slotsLeft.textContent = currentSlots;
+                    slotsCount.textContent = currentSlots;
+                    progressFill.style.width = currentPercent + '%';
+                    
+                    // Update button text
+                    joinVipBtn.innerHTML = `<i class="fab fa-discord"></i> Join VIP - Only ${currentSlots} Left!`;
+                    
+                    // Show notification
+                    if (currentSlots < 5) {
+                        showNotificationMobile(`⚠️ Only ${currentSlots} VIP slots left!`);
+                    }
+                    
+                    if (currentSlots === 0) {
+                        joinVipBtn.innerHTML = `<i class="fas fa-times-circle"></i> VIP FULL`;
+                        joinVipBtn.style.background = 'linear-gradient(135deg, #ff4757, #ff3838)';
+                        showNotificationMobile('VIP Membership is now FULL!');
+                    }
+                }
+            }
+            
+            // Update progress every 30 seconds
+            setInterval(updateProgressMobile, 30000);
+            
+            // Initialize progress
+            progressFill.style.width = currentPercent + '%';
+            
+            // VIP button click
+            joinVipBtn.addEventListener('click', () => {
+                if (currentSlots > 0) {
+                    window.open('https://discord.gg/mvrUqRaA', '_blank');
+                    showNotificationMobile('Opening Discord for VIP application...');
+                    
+                    // Simulate slot taken
+                    setTimeout(() => {
+                        currentSlots -= 1;
+                        currentMembers += 1;
+                        currentPercent = Math.round((currentMembers / 32) * 100);
+                        
+                        vipPercent.textContent = currentPercent + '%';
+                        activeMembers.textContent = currentMembers;
+                        slotsLeft.textContent = currentSlots;
+                        slotsCount.textContent = currentSlots;
+                        progressFill.style.width = currentPercent + '%';
+                        
+                        joinVipBtn.innerHTML = `<i class="fab fa-discord"></i> Join VIP - Only ${currentSlots} Left!`;
+                        
+                        if (currentSlots === 0) {
+                            joinVipBtn.innerHTML = `<i class="fas fa-times-circle"></i> VIP FULL`;
+                            joinVipBtn.style.background = 'linear-gradient(135deg, #ff4757, #ff3838)';
+                        }
+                    }, 1000);
+                }
+            });
+        }
+        
+        // ============ FAQ ACCORDION MOBILE ============
+        document.querySelectorAll('.faq-question-mobile').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                
+                // Toggle current answer
+                answer.classList.toggle('open');
+                icon.classList.toggle('fa-chevron-down');
+                icon.classList.toggle('fa-chevron-up');
+                
+                // Close other answers
+                document.querySelectorAll('.faq-answer-mobile').forEach(otherAnswer => {
+                    if (otherAnswer !== answer) {
+                        otherAnswer.classList.remove('open');
+                        const otherIcon = otherAnswer.previousElementSibling.querySelector('i');
+                        if (otherIcon) {
+                            otherIcon.classList.remove('fa-chevron-up');
+                            otherIcon.classList.add('fa-chevron-down');
+                        }
+                    }
+                });
+            });
+        });
+        
+        // ============ MOBILE NAVIGATION ============
+        document.querySelectorAll('.mobile-nav .nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (!this.href.includes('discord')) {
+                    e.preventDefault();
+                    
+                    // Update active state
+                    document.querySelectorAll('.nav-item').forEach(navItem => {
+                        navItem.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Scroll to section
+                    const targetId = this.getAttribute('href');
+                    if (targetId.startsWith('#')) {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                }
+            });
+        });
+        
+        // ============ NOTIFICATION SYSTEM ============
+        function showNotificationMobile(message) {
+            const notification = document.getElementById('notificationMobile');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // ============ THEME TOGGLE MOBILE ============
+        const themeToggle = document.getElementById('themeToggleMobile');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            
+            if (document.body.classList.contains('light-mode')) {
+                document.body.style.background = '#ffffff';
+                document.body.style.color = '#000000';
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                showNotificationMobile('Light mode activated');
+            } else {
+                document.body.style.background = '#0a0a0f';
+                document.body.style.color = '#ffffff';
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                showNotificationMobile('Dark mode activated');
+            }
+        });
+        
+        // ============ TOUCH OPTIMIZATIONS ============
+        // Prevent zoom on double tap
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+        
+        // Better touch feedback
+        document.querySelectorAll('.btn-primary-mobile, .btn-secondary-mobile, .btn-join-vip-mobile').forEach(button => {
+            button.addEventListener('touchstart', function() {
+                this.style.opacity = '0.8';
+            });
+            
+            button.addEventListener('touchend', function() {
+                this.style.opacity = '1';
+            });
+        });
+        
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeMembershipMobile();
+            updateCarouselMobile();
+            
+            // Show welcome notification
+            setTimeout(() => {
+                showNotificationMobile('👋 Welcome to Montokbgtt! Swipe to explore tools.');
+            }, 1500);
+        });
+        
+        // Update active nav on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 100)) {
+                    currentSection = section.getAttribute('id') || 'home';
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${currentSection}`) {
+                    item.classList.add('active');
+                } else if (currentSection === '' && item.getAttribute('href') === '#home') {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        // Pull to refresh simulation
+        let startY = 0;
+        document.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].pageY;
+        });
+        
+        document.addEventListener('touchmove', (e) => {
+            const currentY = e.touches[0].pageY;
+            const diff = currentY - startY;
+            
+            // If pulling down from top
+            if (window.scrollY === 0 && diff > 50) {
+                showNotificationMobile('🔄 Refreshing...');
+                setTimeout(() => {
+                    showNotificationMobile('Updated!');
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
